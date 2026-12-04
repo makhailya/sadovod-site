@@ -1,0 +1,10 @@
+{
+  "name": "Садовод",
+  "city": "Верхняя Пышма",
+  "region": "Свердловская область",
+  "street": "улица Юбилейная, 8",
+  "hours": "10:00–19:00",
+  "yandex": "https://yandex.ru/maps/org/sadovod/130156319416/",
+  "gis": "https://2gis.ru/verhnyaya-pyshma/firm/70000001100351597",
+  "route": "https://yandex.ru/maps/20720/verhnyaya-pyshma/?ll=60.562979%2C56.981882&mode=routes&rtext=~56.981782%2C60.562781&rtt=auto&ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D130156319416&z=15"
+}
