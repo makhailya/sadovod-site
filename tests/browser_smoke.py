@@ -8,11 +8,12 @@ from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import Browser, Page, expect, sync_playwright
 
 WIDTHS = (320, 375, 390, 430, 768, 1024, 1280, 1440, 1920)
-SCREENSHOTS = Path(".qa/screenshots")
+SCREENSHOTS = Path(os.getenv("SADOVOD_SCREENSHOTS", ".qa/screenshots"))
 LOCAL_URL = "http://127.0.0.1:8765/"
 
 
 def verify_layout(page: Page) -> None:
+    page.evaluate("document.fonts.ready.then(() => null)")
     expect(page.locator("h1")).to_have_text("Садовод")
     expect(page.locator(".category-grid li")).to_have_count(11)
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
@@ -24,7 +25,6 @@ def verify_layout(page: Page) -> None:
     assert page.evaluate("""() => [...document.querySelectorAll('a[href^="#"]')]
         .every(link => document.getElementById(link.hash.slice(1)))""")
     assert page.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == "auto"
-    page.evaluate("document.fonts.ready.then(() => null)")
     page.evaluate("() => { for (const image of document.images) image.loading = 'eager'; }")
     page.wait_for_function("[...document.images].every(image => image.complete && image.naturalWidth)")
 

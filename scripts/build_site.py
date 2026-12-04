@@ -66,7 +66,7 @@ def render(site_url: str | None) -> str:
     metadata = ""
     if site_url:
         schema["url"] = site_url
-        schema["image"] = site_url + "assets/images/hero/garden.webp"
+        schema["image"] = site_url + "assets/images/hero/bloom.webp"
         metadata = (
             f'<link rel="canonical" href="{escape(site_url)}">\n'
             f'  <meta property="og:url" content="{escape(site_url)}">\n'

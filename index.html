@@ -35,30 +35,32 @@
   </header>
   <main id="content" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
+      <picture class="hero-art">
+        <source media="(max-width: 760px)" type="image/avif" srcset="assets/images/hero/bloom-portrait-480.avif 480w, assets/images/hero/bloom-portrait-768.avif 768w" sizes="100vw">
+        <source media="(max-width: 760px)" srcset="assets/images/hero/bloom-portrait.webp">
+        <source type="image/avif" srcset="assets/images/hero/bloom-1080.avif 1080w, assets/images/hero/bloom-1440.avif 1440w, assets/images/hero/bloom-1536.avif 1536w" sizes="100vw">
+        <img src="assets/images/hero/bloom.webp" width="1440" height="800" fetchpriority="high" alt="Цветущий сад в утреннем свете с космеями, розами и папоротником">
+      </picture>
+      <div class="wrap hero-copy">
         <p class="eyebrow hero-location">Верхняя Пышма · Юбилейная, 8</p>
         <h1 id="hero-title">Садовод</h1>
         <p class="hero-subtitle">Всё для вашего сада и огорода</p>
         <p class="hero-tagline">От маленького семечка до большого урожая</p>
         <div class="actions">
-          <a class="button button-primary" href="#assortment">Посмотреть ассортимент</a>
+          <a class="button button-gold" href="#assortment">Посмотреть ассортимент</a>
           <a class="button button-outline" href="#visit">Как нас найти <span aria-hidden="true">↘</span></a>
         </div>
       </div>
-      <div class="hero-art">
-        <picture>
-          <source type="image/avif" srcset="assets/images/hero/garden-640.avif 640w, assets/images/hero/garden-840.avif 840w, assets/images/hero/garden-1080.avif 1080w, assets/images/hero/garden-1440.avif 1440w" sizes="(max-width: 760px) 100vw, 51vw">
-        <img src="assets/images/hero/garden.webp" srcset="assets/images/hero/garden-small.webp 640w, assets/images/hero/garden.webp 1440w" sizes="(max-width: 760px) 100vw, 51vw" width="1440" height="960" fetchpriority="high" alt="Ботаническая иллюстрация сада с белыми космеями и золотистой календулой">
-        </picture>
-      </div>
     </section>
-    <section class="wrap assortment" id="assortment" tabindex="-1" aria-labelledby="assortment-title">
-      <div class="section-heading">
-        <h2 id="assortment-title">Ассортимент</h2>
-        <p>Для посева, ухода за растениями, работы в саду и домашних дел.</p>
-      </div>
-      <ul class="category-grid">
-        <li id="seeds" class="category"><div class="category-art"><img src="assets/images/categories/seeds.webp" width="356" height="356" alt="Томаты и бумажный пакет для семян" loading="lazy" decoding="async"></div><h3>Семена овощей и цветов</h3></li>
+    <section class="assortment" id="assortment" tabindex="-1" aria-labelledby="assortment-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <img class="botanical assortment-vine" src="assets/images/botanical/vine.webp" alt="" width="192" height="192" loading="lazy" decoding="async">
+          <h2 id="assortment-title">Ассортимент</h2>
+          <p>Для посева, ухода за растениями, работы в саду и домашних дел.</p>
+        </div>
+        <ul class="category-grid">
+          <li id="seeds" class="category"><div class="category-art"><img src="assets/images/categories/seeds.webp" width="356" height="356" alt="Томаты и бумажный пакет для семян" loading="lazy" decoding="async"></div><h3>Семена овощей и цветов</h3></li>
         <li id="microgreens" class="category"><div class="category-art"><img src="assets/images/categories/microgreens.webp" width="356" height="356" alt="Молодые ростки в лотке" loading="lazy" decoding="async"></div><h3>Микрозелень</h3></li>
         <li id="flowers" class="category"><div class="category-art"><img src="assets/images/categories/flowers.webp" width="356" height="356" alt="Розовые тюльпаны и луковица" loading="lazy" decoding="async"></div><h3>Живые цветы и луковичные</h3></li>
         <li id="soil" class="category"><div class="category-art"><img src="assets/images/categories/soil.webp" width="356" height="356" alt="Садовый совок и горсть грунта" loading="lazy" decoding="async"></div><h3>Грунты и удобрения</h3></li>
@@ -69,11 +71,13 @@
         <li id="lawns" class="category"><div class="category-art"><img src="assets/images/categories/lawns.webp" width="356" height="356" alt="Пучок газонной травы и семена" loading="lazy" decoding="async"></div><h3>Газоны</h3></li>
         <li id="home" class="category"><div class="category-art"><img src="assets/images/categories/home.webp" width="356" height="356" alt="Щётка и хозяйственные перчатки" loading="lazy" decoding="async"></div><h3>Хозяйственные товары</h3></li>
         <li id="picnic" class="category"><div class="category-art"><img src="assets/images/categories/picnic.webp" width="356" height="356" alt="Плетёная корзина и берёзовый веник" loading="lazy" decoding="async"></div><h3>Товары для бани и пикника</h3></li>
-      </ul>
+        </ul>
+      </div>
     </section>
     <section class="wrap seasonal" aria-labelledby="seasonal-title">
       <div class="seasonal-art"><img src="assets/images/categories/winter.webp" alt="Заснеженные хвойные ветви и шишки" width="356" height="356" loading="lazy" decoding="async"></div>
       <div class="seasonal-copy">
+        <img class="botanical seasonal-sprout" src="assets/images/botanical/sprout.webp" alt="" width="144" height="144" loading="lazy" decoding="async">
         <p class="eyebrow">Сезонные заметки</p>
         <h2 id="seasonal-title">Сад в ожидании весны</h2>
         <p>Зимой удобно разобрать семена, почистить инвентарь и наметить будущие посадки.</p>
@@ -84,8 +88,11 @@
       </div>
     </section>
     <section class="wrap about" id="about" tabindex="-1" aria-labelledby="about-title">
-      <h2 id="about-title">О магазине</h2>
-      <p>«Садовод» — магазин товаров для сада, огорода и дома в Верхней Пышме. Здесь можно подобрать семена для будущих грядок, грунт для рассады, удобрения и инструменты для ухода за участком.</p>
+      <div class="about-copy">
+        <h2 id="about-title">О магазине</h2>
+        <p>«Садовод» — магазин товаров для сада, огорода и дома в Верхней Пышме. Здесь можно подобрать семена для будущих грядок, грунт для рассады, удобрения и инструменты для ухода за участком.</p>
+      </div>
+      <img class="botanical about-flower" src="assets/images/botanical/cosmos.webp" alt="" width="360" height="360" loading="lazy" decoding="async">
     </section>
 
     <section class="visit" id="visit" tabindex="-1" aria-labelledby="visit-title">
@@ -125,6 +132,7 @@
         <p>Верхняя Пышма<br>улица Юбилейная, 8<br>10:00–19:00</p>
         <p><a href="https://yandex.ru/maps/org/sadovod/130156319416/">Яндекс Карты</a> · <a href="https://2gis.ru/verhnyaya-pyshma/firm/70000001100351597">2ГИС</a></p>
       </div>
+      <img class="botanical footer-fern" src="assets/images/botanical/fern.webp" alt="" width="240" height="240" loading="lazy" decoding="async">
       <small>© Садовод, 2026</small>
     </div>
   </footer>
