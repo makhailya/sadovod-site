@@ -107,10 +107,14 @@ def run(browser: Browser, engine: str) -> None:
     page = browser.new_page(reduced_motion="reduce")
     page.goto(prefix)
     verify_layout(page)
+    canonical = page.evaluate('document.querySelector("link[rel=canonical]")?.href ?? null')
     page.goto(prefix + "404.html")
     expect(page.locator("h1")).to_have_text("Страница не найдена")
-    page.get_by_role("link", name="На главную").click()
-    expect(page).to_have_url(prefix)
+    home_link = page.get_by_role("link", name="На главную")
+    assert home_link.evaluate("link => link.href") == (canonical or prefix)
+    if canonical is None:
+        home_link.click()
+        expect(page).to_have_url(prefix)
     page.close()
     print(f"PASS {engine} без JS и в поддиректории")
 

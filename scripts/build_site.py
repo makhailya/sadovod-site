@@ -50,10 +50,16 @@ def render(site_url: str | None) -> str:
         "https://yandex.ru/map-widget/v1/?mode=search"
         f"&text={quote(store['name'] + ', ' + address, safe='')}"
     )
+    description = (
+        f'Магазин «{store["name"]}» в Верхней Пышме. '
+        'Семена овощей и цветов, грунты, удобрения, садовый инвентарь и товары для полива. '
+        'Улица Юбилейная, 8.'
+    )
     schema = {
         "@context": "https://schema.org",
         "@type": "Store",
         "name": store["name"],
+        "description": description,
         "address": {
             "@type": "PostalAddress",
             "streetAddress": store["street"],
@@ -65,12 +71,15 @@ def render(site_url: str | None) -> str:
     }
     metadata = ""
     if site_url:
+        schema["@id"] = site_url + "#store"
         schema["url"] = site_url
+        schema["logo"] = site_url + "assets/icons/logo.svg"
         schema["image"] = site_url + "assets/images/hero/bloom.webp"
         metadata = (
             f'<link rel="canonical" href="{escape(site_url)}">\n'
             f'  <meta property="og:url" content="{escape(site_url)}">\n'
-            f'  <meta property="og:image" content="{escape(schema["image"])}">'
+            f'  <meta property="og:image" content="{escape(schema["image"])}">\n'
+            '  <meta property="og:image:alt" content="Цветущий сад в утреннем свете">'
         )
 
     cards = []
@@ -87,6 +96,7 @@ def render(site_url: str | None) -> str:
     template = Template((ROOT / "scripts/index.template.html").read_text(encoding="utf-8"))
     rendered = template.substitute(
         **{key: escape(value) for key, value in store.items()},
+        description=escape(description),
         nav="\n        ".join(f'<a href="#{anchor}">{label}</a>' for anchor, label in NAV),
         widget=escape(widget),
         reviews=escape(store["yandex"].rstrip("/") + "/reviews/"),
