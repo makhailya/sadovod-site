@@ -7,6 +7,7 @@
 | `assets/images/hero/bloom*` | Панорамная композиция SADOVOD-002 из встроенного OpenAI ImageGen. Самостоятельные desktop и мобильные кадры, адаптивные AVIF и резервные WebP. |
 | `assets/images/botanical/{vine,fern,cosmos,sprout}.webp` | Четыре оригинальные гравюры из встроенного OpenAI ImageGen. Разделены из одного листа, оптимизированы в WebP с прозрачностью. |
 | `assets/images/categories/*.webp` | Один оригинальный лист из 12 отдельных иллюстраций OpenAI ImageGen, нарезанный и оптимизированный в WebP. |
+| SVG в `scripts/index.template.html` | Оригинальные контуры края Hero, пиктограммы и декоративная схема контактного раздела. Географические данные в SVG не используются. |
 | `assets/fonts/golos-*.woff2` | Golos Text из Google Fonts. SIL Open Font License 1.1. [Локальная лицензия](assets/fonts/Golos-OFL.txt). |
 | `assets/fonts/playfair-*.woff2` | Playfair Display из Google Fonts. SIL Open Font License 1.1. [Локальная лицензия](assets/fonts/Playfair-OFL.txt). |
 
