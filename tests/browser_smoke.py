@@ -17,6 +17,10 @@ def verify_layout(page: Page) -> None:
     page.evaluate("document.fonts.ready.then(() => null)")
     expect(page.locator("h1")).to_have_text("Садовод")
     expect(page.locator(".category-grid li")).to_have_count(11)
+    expect(page.locator(".growth-stage span")).to_have_text(
+        ["Семечко", "Росток", "Молодое растение", "Цветение", "Урожай"]
+    )
+    expect(page.locator(".growth-canopy").last).to_have_css("opacity", "1")
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     assert page.evaluate("""() => [...document.querySelectorAll('h1,h2,h3,.button')]
         .filter(el => el.getClientRects().length)
@@ -79,44 +83,99 @@ def verify_actions(page: Page, engine: str) -> None:
     expect(page.frame_locator(".map-panel iframe").get_by_text("Тест карты")).to_be_visible()
 
 
+def set_document_hidden(page: Page, hidden: bool) -> None:
+    # Headless browsers need not hide background tabs, so exercise the event directly.
+    page.evaluate("""hidden => {
+        if (hidden) Object.defineProperty(document, 'hidden', { value: true, configurable: true });
+        else delete document.hidden;
+        document.dispatchEvent(new Event('visibilitychange'));
+    }""", hidden)
+
+
 def verify_motion(browser: Browser) -> None:
     page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="no-preference")
     page.goto(LOCAL_URL)
     toggle = page.locator(".motion-toggle")
-    sunlight = page.locator(".sunlight")
+    layers = [page.locator(selector).first for selector in (".sunlight", ".sunrays", ".hero-fern", ".pollen i")]
 
-    def expect_sunlight(state: str) -> None:
-        expect(sunlight).to_have_css("animation-play-state", state)
+    def expect_hero_state(state: str) -> None:
+        for layer in layers:
+            expect(layer).to_have_css("animation-play-state", state)
 
-    expect_sunlight("running")
+    expect_hero_state("running")
     toggle.focus()
     page.keyboard.press("Space")
     expect(toggle).to_have_text("Включить анимацию")
-    expect_sunlight("paused")
+    expect_hero_state("paused")
     page.keyboard.press("Enter")
-    expect_sunlight("running")
+    expect_hero_state("running")
 
     page.evaluate("window.scrollTo(0, document.getElementById('visit').offsetTop)")
-    expect_sunlight("paused")
+    expect_hero_state("paused")
     page.evaluate("window.scrollTo(0, 0)")
-    expect_sunlight("running")
+    expect_hero_state("running")
 
-    # Simulate the event in a headless browser, which need not hide background tabs.
-    page.evaluate("""() => {
-        Object.defineProperty(document, 'hidden', { value: true, configurable: true });
-        document.dispatchEvent(new Event('visibilitychange'));
-    }""")
-    expect_sunlight("paused")
-    page.evaluate("""() => {
-        delete document.hidden;
-        document.dispatchEvent(new Event('visibilitychange'));
-    }""")
-    expect_sunlight("running")
+    set_document_hidden(page, True)
+    expect_hero_state("paused")
+    set_document_hidden(page, False)
+    expect_hero_state("running")
 
     page.emulate_media(reduced_motion="reduce")
     expect(toggle).to_be_hidden()
-    expect(sunlight).to_have_css("animation-name", "none")
+    for layer in layers:
+        expect(layer).to_have_css("animation-name", "none")
     expect(page.locator(".hero h1")).to_be_visible()
+    page.close()
+
+
+def verify_growth(browser: Browser) -> None:
+    page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="no-preference")
+    page.goto(LOCAL_URL)
+    growth = page.locator(".growth")
+    toggle = page.locator(".motion-toggle")
+    first = growth.locator(".growth-canopy").first
+    last = growth.locator(".growth-canopy").last
+    expect(first).to_have_css("animation-name", "none")
+    growth.scroll_into_view_if_needed()
+    expect(first).to_have_css("animation-name", "unfurl")
+    expect(last).to_have_css("animation-delay", "0.985s")
+    expect(last).to_have_css("opacity", "1")
+    page.evaluate("window.scrollTo(0, 0)")
+    expect(first).to_have_css("animation-name", "none")
+    growth.scroll_into_view_if_needed()
+    expect(first).to_have_css("animation-name", "none")
+
+    page.reload()
+    toggle.click()
+    growth.scroll_into_view_if_needed()
+    expect(first).to_have_css("animation-name", "none")
+    expect(last).to_have_css("opacity", "1")
+
+    page.reload()
+    growth.scroll_into_view_if_needed()
+    expect(first).to_have_css("animation-name", "unfurl")
+    # Activate the same control without scrolling the Seed to Harvest section away.
+    toggle.evaluate("button => button.click()")
+    expect(first).to_have_css("animation-name", "none")
+    expect(last).to_have_css("opacity", "1")
+    toggle.evaluate("button => button.click()")
+    expect(first).to_have_css("animation-name", "none")
+    page.reload()
+    growth.scroll_into_view_if_needed()
+    expect(first).to_have_css("animation-name", "unfurl")
+    set_document_hidden(page, True)
+    expect(first).to_have_css("animation-name", "none")
+    expect(last).to_have_css("opacity", "1")
+    set_document_hidden(page, False)
+    expect(first).to_have_css("animation-name", "none")
+
+    page.reload()
+    growth.scroll_into_view_if_needed()
+    expect(first).to_have_css("animation-name", "unfurl")
+    page.evaluate("window.scrollTo(0, 0)")
+    expect(first).to_have_css("animation-name", "none")
+    growth.scroll_into_view_if_needed()
+    expect(first).to_have_css("animation-name", "none")
     page.close()
 
 
@@ -148,6 +207,9 @@ def run(browser: Browser, engine: str) -> None:
     expect(no_js.locator(".motion-toggle")).to_be_hidden()
     no_js.locator(".seasonal summary").click()
     expect(no_js.get_by_text("Весенние посадки")).to_be_visible()
+    expect(no_js.locator(".growth-stage")).to_have_count(5)
+    expect(no_js.locator(".growth-canopy").last).to_have_css("opacity", "1")
+    expect(no_js.locator(".growth-canopy").last).to_have_css("animation-name", "none")
     no_js.close()
 
     prefix = SUBPATH_URL
@@ -166,6 +228,8 @@ def run(browser: Browser, engine: str) -> None:
     print(f"PASS {engine} без JS и в поддиректории")
     verify_motion(browser)
     print(f"PASS {engine} управление motion, viewport, visibilitychange и reduced motion")
+    verify_growth(browser)
+    print(f"PASS {engine} Seed to Harvest, последовательность, статическое состояние после паузы и без повтора")
 
 
 def main() -> None:

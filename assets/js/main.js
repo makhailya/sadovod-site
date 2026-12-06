@@ -54,6 +54,7 @@ mapButton.addEventListener("click", () => {
 });
 
 const hero = document.querySelector(".hero");
+const growth = document.querySelector(".growth");
 const motionToggle = document.querySelector(".motion-toggle");
 const motionLabel = motionToggle.querySelector("span");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -69,6 +70,7 @@ function updateMotion() {
   document.documentElement.classList.toggle("motion-awake", awake);
   hero.classList.toggle("motion-enabled", available);
   hero.classList.toggle("motion-running", awake && heroInView);
+  if (!awake) growth.classList.remove("is-revealing");
 }
 
 function showBotanicals() {
@@ -116,6 +118,7 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: .14 });
 
+  reveals.observe(growth);
   document.querySelectorAll(".category, [data-reveal], .assortment-vine, .seasonal-sprout").forEach(element => {
     element.addEventListener("animationend", () => element.classList.remove("is-revealing"), { once: true });
     element.addEventListener("animationcancel", () => element.classList.remove("is-revealing"), { once: true });

@@ -49,6 +49,7 @@
       </picture>
       <div class="hero-atmosphere" aria-hidden="true">
         <div class="sunlight"></div>
+        <div class="sunrays"></div>
         <div class="pollen"><i></i><i></i><i></i><i></i><i></i></div>
         <template id="hero-botanicals">
           <img class="botanical hero-fern" src="assets/images/botanical/fern.webp" alt="" width="240" height="240" fetchpriority="low" decoding="async">
@@ -97,6 +98,109 @@
         <li id="picnic" class="category"><div class="category-art"><img src="assets/images/categories/picnic.webp" width="356" height="356" alt="Плетёная корзина и берёзовый веник" loading="lazy" decoding="async"></div><h3>Товары для бани и пикника</h3></li>
         </ul>
       </div>
+    </section>
+    <section class="wrap growth" aria-labelledby="growth-title">
+      <div class="growth-heading">
+        <p class="eyebrow">Пять стадий роста томата</p>
+        <h2 id="growth-title">От маленького семечка до большого урожая</h2>
+      </div>
+      <svg class="growth-definitions" width="0" height="0" aria-hidden="true">
+        <defs>
+          <linearGradient id="growth-seed" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#f0cc84"/><stop offset="1" stop-color="#b67736"/>
+          </linearGradient>
+          <linearGradient id="growth-fruit" x1=".2" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#e38b56"/><stop offset=".6" stop-color="#c75b3e"/><stop offset="1" stop-color="#9f412d"/>
+          </linearGradient>
+          <g id="growth-leaf">
+            <path d="M0 0C11-2 12-10 18-17l2 5 5-11 4 5 8-11 2 6 13-9-3 10 5 2-10 7 4 2-14 4 4 4-13 1C13-4 9 2 0 2Z" fill="#397a38" stroke="#285238" stroke-width="1"/>
+            <path d="M2 1c15-4 26-11 44-25M20-7l3-10m4 7 11 1m-4-7 5-7" fill="none" stroke="#b6ce87" stroke-width="1" opacity=".8"/>
+          </g>
+          <g id="growth-blossom">
+            <path d="M0-13Q3-12 4-5l9-2q2 1 0 3L6 2l4 9q0 2-2 1L0 6l-8 6q-2 1-2-1l4-9-7-6q-2-2 0-3l9 2Z" fill="#e8bd55" stroke="#a67726" stroke-width="1" stroke-linejoin="round"/>
+            <circle r="3" fill="#9d671d"/>
+            <circle r="1.25" fill="#fff1a7"/>
+          </g>
+        </defs>
+      </svg>
+      <ol class="growth-stages" role="list">
+        <li class="growth-stage">
+          <svg width="176" height="136" viewBox="0 0 176 136" fill="none" aria-hidden="true">
+            <ellipse cx="88" cy="111" rx="45" ry="7" fill="#d0be8a" opacity=".25"/>
+            <path class="growth-canopy" d="M83 101c-16 0-22-13-15-23 6-10 19-17 26-14 8 3 10 15 7 23-3 9-9 14-18 14Z" fill="url(#growth-seed)" stroke="#93602c" stroke-width="1.5"/>
+            <path d="M76 90c-3-9 4-16 11-20m-5 25c7-3 11-9 12-15" stroke="#fff1ba" stroke-width="1.2" stroke-linecap="round"/>
+            <path class="growth-axis" pathLength="1" d="M53 109c14 2 49 2 68 0m-65 6h7m49 0h8M67 119h12m24 1h7" stroke="#aa8b52" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <span>Семечко</span>
+        </li>
+        <li class="growth-stage">
+          <svg width="176" height="136" viewBox="0 0 176 136" fill="none" aria-hidden="true">
+            <ellipse cx="88" cy="111" rx="45" ry="7" fill="#d0be8a" opacity=".25"/>
+            <path d="M87 111c3 7 0 12-5 17m6-11 7 5m-9-1-8 2" stroke="#aa8b52" stroke-width="1.2" stroke-linecap="round"/>
+            <path class="growth-axis" pathLength="1" d="M88 111c5-14-2-27 4-42" stroke="#397a38" stroke-width="2.8" stroke-linecap="round"/>
+            <g class="growth-canopy">
+              <path d="M91 80c-14 0-25-3-30-14 13-5 27-1 30 14Z" fill="#78a94e" stroke="#397a38" stroke-width="1.2"/>
+              <path d="M91 77c5-14 16-21 29-19-2 12-12 19-29 19Z" fill="#9ac06d" stroke="#397a38" stroke-width="1.2"/>
+              <path d="M91 80c-9-7-17-10-23-11m24 8c7-7 15-12 22-14" stroke="#d7e5a5" stroke-width="1.1"/>
+            </g>
+            <path d="M53 109c14 2 49 2 68 0" stroke="#aa8b52" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <span>Росток</span>
+        </li>
+        <li class="growth-stage">
+          <svg width="176" height="136" viewBox="0 0 176 136" fill="none" aria-hidden="true">
+            <ellipse cx="88" cy="111" rx="45" ry="7" fill="#d0be8a" opacity=".25"/>
+            <path class="growth-axis" pathLength="1" d="M88 111c-4-21 7-47 1-73m0 61-19-8m19-8 22-11m-21-2-23-9m24-6 15-10" stroke="#397a38" stroke-width="2.8" stroke-linecap="round"/>
+            <g class="growth-canopy">
+              <use href="#growth-leaf" transform="translate(70 91) scale(-.55 .53) rotate(34)"/>
+              <use href="#growth-leaf" transform="translate(108 73) scale(.66 .68) rotate(10)"/>
+              <use href="#growth-leaf" transform="translate(69 62) scale(-.63 .65) rotate(8)"/>
+              <use href="#growth-leaf" transform="translate(103 47) scale(.53 .6) rotate(-8)"/>
+              <use href="#growth-leaf" transform="translate(89 43) rotate(-48) scale(.55 .5)"/>
+            </g>
+            <path d="M53 109c14 2 49 2 68 0" stroke="#aa8b52" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <span>Молодое растение</span>
+        </li>
+        <li class="growth-stage">
+          <svg width="176" height="136" viewBox="0 0 176 136" fill="none" aria-hidden="true">
+            <ellipse cx="88" cy="111" rx="45" ry="7" fill="#d0be8a" opacity=".25"/>
+            <path class="growth-axis" pathLength="1" d="M88 111c-6-27 7-46 2-78m-2 65-19-8m20-8 23-9M90 67 62 57m29 0c11-15 35-27 51-18m-31 6 11 8m5-15 9-13" stroke="#397a38" stroke-width="2.8" stroke-linecap="round"/>
+            <g class="growth-canopy">
+              <use href="#growth-leaf" transform="translate(69 90) scale(-.6 .62) rotate(26)"/>
+              <use href="#growth-leaf" transform="translate(110 74) scale(.68 .66) rotate(17)"/>
+              <use href="#growth-leaf" transform="translate(67 59) scale(-.75 .7) rotate(2)"/>
+              <use href="#growth-leaf" transform="translate(91 43) rotate(-52) scale(.61 .57)"/>
+              <use class="growth-accent" href="#growth-blossom" transform="translate(137 24) scale(.65)"/>
+              <use class="growth-accent" href="#growth-blossom" transform="translate(143 40) scale(.81)"/>
+              <use class="growth-accent" href="#growth-blossom" transform="translate(122 54) scale(.88)"/>
+            </g>
+            <path d="M53 109c14 2 49 2 68 0" stroke="#aa8b52" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <span>Цветение</span>
+        </li>
+        <li class="growth-stage">
+          <svg width="176" height="136" viewBox="0 0 176 136" fill="none" aria-hidden="true">
+            <ellipse cx="88" cy="111" rx="45" ry="7" fill="#d0be8a" opacity=".25"/>
+            <path class="growth-axis" pathLength="1" d="M87 111c-7-29 6-46 3-81m-3 66-22-9m24-7 23-11M90 64 66 51m24 7c17-17 37-19 50-8m-23-7 0 13" stroke="#397a38" stroke-width="2.8" stroke-linecap="round"/>
+            <g class="growth-canopy">
+              <use href="#growth-leaf" transform="translate(67 87) scale(-.63 .65) rotate(23)"/>
+              <use href="#growth-leaf" transform="translate(111 70) scale(.66 .68) rotate(14)"/>
+              <use href="#growth-leaf" transform="translate(67 52) scale(-.69 .68) rotate(3)"/>
+              <use href="#growth-leaf" transform="translate(90 38) rotate(-49) scale(.58 .55)"/>
+              <g class="growth-accent">
+                <path d="M140 47c12-3 21 3 22 13 1 10-7 17-17 18-11 0-19-8-19-17 0-7 4-12 14-14Z" fill="url(#growth-fruit)" stroke="#994730" stroke-width="1.2"/>
+                <path d="M146 49l8 3-9 1-4 6-1-6-7-3 7-1 2-5Z" fill="#397a38"/>
+                <path d="M115 57c13-6 24 0 26 11 3 12-6 24-19 25-13 1-24-8-24-19 0-9 7-16 17-17Z" fill="url(#growth-fruit)" stroke="#994730" stroke-width="1.2"/>
+                <path d="M116 57l3-5 2 6 9 1-8 3-5 7-1-7-8-3Z" fill="#397a38"/>
+                <path d="M105 72c1-4 2-6 5-8m22-5c0-2 2-4 5-5" stroke="#ffe0a2" stroke-width="1.6" stroke-linecap="round" opacity=".66"/>
+              </g>
+            </g>
+            <path d="M53 109c14 2 49 2 68 0" stroke="#aa8b52" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <span>Урожай</span>
+        </li>
+      </ol>
     </section>
     <section class="wrap seasonal" aria-labelledby="seasonal-title">
       <div class="seasonal-art" data-reveal><img src="assets/images/categories/winter.webp" alt="Заснеженные хвойные ветви и шишки" width="356" height="356" loading="lazy" decoding="async"></div>

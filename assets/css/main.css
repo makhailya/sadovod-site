@@ -156,43 +156,52 @@ p { margin: 0; }
 .hero-subtitle { max-width: 20ch; font: 600 clamp(1.7rem, 3.2vw, 3.5rem)/1.13 var(--serif); }
 .hero-tagline { margin-block: 1rem 1.65rem; color: #f3f2de; }
 .hero .button { min-height: 52px; }
+.sunlight, .sunrays { position: absolute; pointer-events: none; }
 .sunlight {
-  position: absolute;
-  inset: -18% -12% 0 24%;
+  inset: -18% -13% 0 25%;
   opacity: .63;
-  transform-origin: 65% 0;
-  background:
-    radial-gradient(ellipse at 68% 12%, #ffdb8491, #ffdb8430 25%, transparent 59%),
-    conic-gradient(from 183deg at 69% 3%, transparent 0deg, #ffde8840 20deg, transparent 37deg, #ffe1a231 48deg, transparent 58deg);
+  transform-origin: 69% 8%;
+  background: radial-gradient(ellipse at 67% 17%, #ffe0a37a, #f8cc6f44 29%, #f8cc6f14 48%, transparent 71%);
+}
+.sunrays {
+  inset: -15% -11% -4% 29%;
+  opacity: .62;
+  transform-origin: 72% 5%;
+  background: conic-gradient(from 174deg at 72% 5%,
+    transparent 0deg, #ffe6aa46 12deg, transparent 22deg,
+    #ffe2a34d 31deg, transparent 43deg,
+    #ffd79239 53deg, transparent 67deg);
+  mask-image: radial-gradient(ellipse at 71% 11%, #000 12%, #000b 43%, transparent 74%);
 }
 .pollen { position: absolute; inset: 0; }
 .pollen i {
   position: absolute;
   top: var(--y, 36%);
   left: var(--x, 65%);
-  width: var(--size, 4px);
+  width: var(--size, 3px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #fff0b0;
-  box-shadow: 0 0 7px 1px #ffcf7e9c;
-  opacity: .56;
+  background: #fff0bc;
+  box-shadow: 0 0 5px 1px #ffcf7e6b;
+  opacity: .51;
 }
-.pollen i:nth-child(2) { --x: 76%; --y: 52%; --size: 3px; --period: 12s; --phase: -4s; }
-.pollen i:nth-child(3) { --x: 71%; --y: 27%; --period: 15s; --phase: -7s; }
-.pollen i:nth-child(4) { --x: 88%; --y: 45%; --size: 3px; --period: 16s; --phase: -2s; }
-.pollen i:nth-child(5) { --x: 84%; --y: 62%; --size: 3px; --period: 13s; --phase: -6s; }
-.hero-fern, .hero-vine { position: absolute; transform-origin: bottom right; }
+.pollen i:nth-child(2) { --x: 76%; --y: 52%; --size: 3.5px; --period: 12s; --phase: -4s; --drift-x: -12px; }
+.pollen i:nth-child(3) { --x: 71%; --y: 27%; --period: 15s; --phase: -7s; --drift-y: -28px; }
+.pollen i:nth-child(4) { --x: 88%; --y: 45%; --size: 2.5px; --period: 16s; --phase: -2s; --drift-x: -17px; }
+.pollen i:nth-child(5) { --x: 84%; --y: 62%; --size: 3.5px; --period: 13s; --phase: -6s; --drift-y: -13px; }
+.hero-fern, .hero-vine { position: absolute; }
 .hero-fern {
-  bottom: -5%;
+  bottom: -6%;
   right: -2%;
-  width: clamp(115px, 20vw, 310px);
-  opacity: .56;
+  width: clamp(125px, 23vw, 350px);
+  opacity: .69;
+  transform-origin: 31% 88%;
 }
 .hero-vine {
   top: 8%;
   right: -3%;
   width: clamp(105px, 14vw, 214px);
-  opacity: .54;
+  opacity: .56;
   transform: scaleY(-1);
   transform-origin: 80% 16%;
 }
@@ -275,6 +284,76 @@ p { margin: 0; }
   line-height: 1.2;
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+.growth {
+  position: relative;
+  padding: clamp(25px, 4vw, 58px) clamp(16px, 5vw, 74px);
+  margin-top: clamp(32px, 5vw, 72px);
+  border: 1px solid #d6cfad;
+  border-top: 3px solid #cfa951;
+  border-radius: 26px;
+  background: #f5f1e2;
+}
+.growth-heading { display: grid; gap: .55rem; text-align: center; }
+.growth-heading .eyebrow { color: #536546; }
+.growth h2 { font-size: clamp(1.7rem, 3.8vw, 3.7rem); line-height: 1.13; }
+.growth-definitions { position: absolute; }
+.growth-stages {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .85rem;
+  padding: 0;
+  margin: clamp(15px, 2.4vw, 36px) 0 0;
+  list-style: none;
+}
+.growth-stage {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  font: 600 clamp(.98rem, 1.5vw, 1.35rem)/1.22 var(--serif);
+  text-align: center;
+  color: var(--forest);
+  --step: 0ms;
+}
+.growth-stage svg { display: block; width: min(100%, 176px); height: auto; overflow: visible; }
+.growth-stage::after {
+  content: "";
+  grid-row: 2;
+  width: 7px;
+  height: 7px;
+  margin-block: .35rem .7rem;
+  border-radius: 50%;
+  background: #a87c28;
+  box-shadow: 0 0 0 4px #f5f1e2;
+}
+.growth-stage span { grid-row: 3; }
+.growth-stage:nth-child(2) { --step: 210ms; }
+.growth-stage:nth-child(3) { --step: 420ms; }
+.growth-stage:nth-child(4) { --step: 630ms; }
+.growth-stage:nth-child(5) { --step: 840ms; }
+.growth-axis { stroke-dasharray: 1; }
+.growth-canopy { transform-box: fill-box; transform-origin: center bottom; }
+
+@media (min-width: 601px) {
+  .growth-stage { align-content: start; }
+  .growth-stage::after { grid-column: 1; z-index: 1; }
+  .growth-stage:not(:last-child)::before {
+    content: "";
+    grid-row: 2;
+    grid-column: 1;
+    align-self: center;
+    width: calc(100% + .85rem);
+    translate: 50% -.175rem;
+    border-top: 1px solid #ccb880;
+  }
+}
+@media (max-width: 600px) {
+  .growth-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .growth-stage { align-content: start; }
+  .growth-stage svg { width: min(100%, 136px); }
+  .growth-stage:last-child { grid-column: 1 / -1; width: 50%; justify-self: center; }
 }
 
 .seasonal {
@@ -419,8 +498,9 @@ p { margin: 0; }
   .hero::after { background: linear-gradient(180deg, #10271af7 0%, #10271ae8 35%, #10271ab3 54%, transparent 84%); }
   .hero-tagline { max-width: 27ch; }
   .site-header:not(.nav-ready, .nav-pending .site-header) + main .hero-copy { padding-top: 45px; }
-  .sunlight { inset: 5% -40% -15% -16%; }
-  .hero-fern { bottom: -3%; }
+  .sunlight { inset: 8% -64% -12% -40%; }
+  .sunrays { inset: 4% -58% -27% -53%; }
+  .hero-fern { bottom: -3%; right: -5%; width: clamp(128px, 36vw, 214px); }
   .hero-vine { display: none; }
   .pollen i { --x: 52%; --y: 69%; }
   .pollen i:nth-child(2) { --x: 76%; --y: 76%; }
@@ -450,15 +530,19 @@ p { margin: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sunlight { animation: sunlight-drift 19s ease-in-out infinite alternate; }
+  .sunlight { animation: sunlight-drift 23s -4s ease-in-out infinite alternate; }
+  .sunrays { animation: shafts-drift 17s -6s ease-in-out infinite alternate; }
   .pollen i { animation: pollen-drift var(--period, 14s) var(--phase, 0s) ease-in-out infinite alternate; }
-  .hero-fern { animation: botanical-sway 12s -2s ease-in-out infinite alternate; }
+  .hero-fern { animation: fern-sway 11s -2s ease-in-out infinite alternate; }
   .hero-vine { animation: vine-sway 15s -5s ease-in-out infinite alternate; }
-  .hero:not(.motion-running) :is(.sunlight, .hero-fern, .hero-vine, .pollen i) { animation-play-state: paused; }
-  .hero:not(.motion-enabled) :is(.sunlight, .hero-fern, .hero-vine, .pollen i) { animation: none; }
-  .motion-awake .is-revealing { animation: settle .58s ease-out; }
+  .hero:not(.motion-running) :is(.sunlight, .sunrays, .hero-fern, .hero-vine, .pollen i) { animation-play-state: paused; }
+  .hero:not(.motion-enabled) :is(.sunlight, .sunrays, .hero-fern, .hero-vine, .pollen i) { animation: none; }
+  .motion-awake .is-revealing:not(.growth) { animation: settle .58s ease-out; }
   .motion-awake .category:nth-child(3n + 2).is-revealing { animation-duration: .68s; }
   .motion-awake .category:nth-child(3n).is-revealing { animation-duration: .76s; }
+  .growth.is-revealing .growth-axis { animation: grow-stem .66s var(--step) ease-out both; }
+  .growth.is-revealing .growth-canopy { animation: unfurl .7s calc(var(--step) + 145ms) ease-out both; }
+  .growth.is-revealing .growth-accent { animation: ripen .55s calc(var(--step) + 310ms) ease-out both; }
   @media (hover: hover) {
     .motion-awake .category-art img, .motion-awake .about-flower { transition: transform .42s ease; }
     .motion-awake .category:hover img { transform: scale(1.045); }
@@ -467,22 +551,41 @@ p { margin: 0; }
 }
 
 @keyframes sunlight-drift {
-  from { transform: translate3d(-2%, -1%, 0) rotate(-4deg); opacity: .47; }
-  to { transform: translate3d(4%, 2%, 0) rotate(6deg); opacity: .83; }
+  from { transform: translate3d(-5%, -2%, 0) scale(.96); opacity: .48; }
+  to { transform: translate3d(4%, 2%, 0) scale(1.07); opacity: .81; }
+}
+@keyframes shafts-drift {
+  from { transform: rotate(-6deg) translateX(-3%); opacity: .43; }
+  to { transform: rotate(7deg) translateX(4%); opacity: .82; }
 }
 @keyframes pollen-drift {
-  from { transform: translate(0, 0); opacity: .34; }
-  to { transform: translate(19px, -24px); opacity: .64; }
+  0% { transform: translate(0, 0); opacity: .27; }
+  55% { opacity: .59; }
+  100% { transform: translate(var(--drift-x, 16px), var(--drift-y, -20px)); opacity: .41; }
 }
-@keyframes botanical-sway {
-  from { transform: rotate(-3deg); }
-  to { transform: rotate(4deg); }
+@keyframes fern-sway {
+  0% { transform: rotate(-4deg) translateX(-2px); }
+  60% { transform: rotate(2deg); }
+  100% { transform: rotate(5deg) translateX(2px); }
 }
 @keyframes vine-sway {
-  from { transform: scaleY(-1) rotate(-4deg); }
-  to { transform: scaleY(-1) rotate(3deg); }
+  from { transform: scaleY(-1) rotate(-3deg); }
+  to { transform: scaleY(-1) rotate(2deg); }
 }
 @keyframes settle {
   from { transform: translateY(12px); opacity: .72; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes grow-stem {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes unfurl {
+  from { opacity: .16; transform: scale(.79, .76); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ripen {
+  from { opacity: .35; }
+  to { opacity: 1; }
 }
